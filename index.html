@@ -1,0 +1,1551 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8fb4d0">
+<title>Programa de Predicación Pública</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  font-family:"DM Sans",Arial,Helvetica,sans-serif;
+  color:#18212b;
+  font-size:16px;
+  --neon:#102a91;
+}
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 8% 12%,rgba(70,151,218,.88),transparent 38%),
+    radial-gradient(ellipse at 92% 20%,rgba(174,139,220,.82),transparent 40%),
+    linear-gradient(125deg,#8499ae 0%,#83b5dc 38%,#a7a4c5 70%,#c9ced7 100%);
+  background-attachment:fixed;
+}
+.container { max-width:1280px; margin:auto; padding:30px 26px 52px; }
+
+.page-intro { text-align:center; margin:0 auto 22px; max-width:900px; }
+.page-kicker {
+  margin:0 0 8px;
+  color:#27618b;
+  font-size:.75rem;
+  font-weight:800;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+.page-subtitle {
+  margin:10px 0 0;
+  color:#486276;
+  font-size:clamp(.92rem,2vw,1.05rem);
+  line-height:1.6;
+}
+
+/* LOGO Y TITULO */
+.titulo-programa {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  width:100%;
+  max-width:900px;
+  margin:0 auto;
+}
+.logo-jw {
+  display:block;
+  width:64px;
+  height:64px;
+  object-fit:contain;
+  flex-shrink:0;
+}
+.titulo-programa h1 { flex:1; min-width:0; margin:0; }
+
+/* CONFIGURACION */
+.toolbar {
+  position:relative;
+  display:flex;
+  justify-content:flex-end;
+  align-items:flex-start;
+  margin:0 0 8px;
+  z-index:10;
+}
+.settings-toggle {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-width:48px;
+  min-height:46px;
+  padding:10px 14px;
+  border:1px solid #ffffffd9;
+  border-radius:15px;
+  background:linear-gradient(135deg,#ffffffed,#dff3ffed);
+  color:#164477;
+  box-shadow:0 8px 22px #173b5c20;
+  font-weight:800;
+}
+.settings-toggle svg { width:22px; height:22px; transition:transform .25s ease; }
+.settings-toggle[aria-expanded="true"] svg { transform:rotate(55deg); }
+
+.settings-panel {
+  position:absolute;
+  top:56px;
+  right:0;
+  width:min(360px,calc(100vw - 28px));
+  padding:18px;
+  border:1px solid #ffffffd9;
+  border-radius:20px;
+  background:rgba(248,252,255,.97);
+  box-shadow:0 18px 48px #142e4b35;
+  backdrop-filter:blur(18px);
+  display:grid;
+  gap:16px;
+  animation:settingsIn .18s ease-out;
+}
+.settings-panel[hidden] { display:none; }
+.settings-heading { margin:0; color:#173f68; font-size:1.05rem; }
+.settings-description { margin:-10px 0 0; color:#60788b; font-size:.85rem; line-height:1.45; }
+.settings-group { display:grid; gap:9px; padding-top:13px; border-top:1px solid #d6e5ef; }
+.settings-group-title {
+  margin:0;
+  color:#315c7e;
+  font-size:.72rem;
+  font-weight:900;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.settings-panel .font-controls { width:100%; min-width:0; }
+.settings-panel #fontSlider { width:100%; min-width:0; flex:1; }
+.settings-panel .voice-control { display:grid; gap:7px; }
+.settings-panel .toolbar-select-label { font-size:.9rem; font-weight:700; color:#244b6d; }
+.settings-panel select {
+  width:100%;
+  max-width:none;
+  border:1px solid #b8cfdf;
+  border-radius:10px;
+  padding:10px;
+  background:#fff;
+  color:#18212b;
+  font:inherit;
+}
+.settings-panel .theme-setting {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.settings-panel .theme-setting p { margin:0; color:#244b6d; font-size:.92rem; font-weight:700; }
+.settings-panel #themeButton { white-space:nowrap; }
+
+@keyframes settingsIn {
+  from { opacity:0; transform:translateY(-6px) scale(.98); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+
+button {
+  border:2px solid var(--neon);
+  border-radius:9px;
+  padding:10px 15px;
+  background:linear-gradient(135deg,#70d1f7,#37afe9);
+  color:#10264b;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 0 8px #1739b45c;
+  transition:transform .18s,box-shadow .18s;
+}
+button:hover { transform:translateY(-2px); }
+
+h1 {
+  font-family:"Space Grotesk","DM Sans",Arial,sans-serif;
+  max-width:900px;
+  margin:0 auto;
+  padding:22px 16px;
+  text-align:center;
+  color:#123e70;
+  font-size:clamp(1.2rem,3vw,1.8rem);
+  font-weight:900;
+  letter-spacing:-.045em;
+  text-transform:uppercase;
+  background:linear-gradient(115deg,#edf5fc 0%,#c5def1 58%,#d9cdeb 100%);
+  border:1px solid #ffffffc9;
+  border-radius:20px;
+  box-shadow:0 14px 32px rgba(27,48,82,.2),inset 0 1px 0 #fff;
+}
+h2 { color:#12345b; }
+
+/* RELOJ */
+.clock-card {
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(18px,4vw,42px);
+  flex-wrap:wrap;
+  margin:20px 0 24px;
+  padding:clamp(20px,4vw,30px);
+  overflow:hidden;
+  color:#f6fbff;
+  border:1px solid rgba(255,255,255,.58);
+  border-radius:28px;
+  background:radial-gradient(circle at 14% 8%,#66c8ed 0,transparent 36%),linear-gradient(120deg,#102c55 0%,#245f91 58%,#625b91 100%);
+  box-shadow:0 22px 44px rgba(19,40,77,.3),inset 0 1px 0 rgba(255,255,255,.32);
+}
+.clock-card::after {
+  content:"";
+  position:absolute;
+  width:230px;
+  height:230px;
+  border:1px solid #ffffff1f;
+  border-radius:50%;
+  right:-75px;
+  top:-110px;
+  pointer-events:none;
+}
+.clock-face {
+  position:relative;
+  flex:0 0 auto;
+  width:clamp(128px,28vw,174px);
+  aspect-ratio:1;
+  border-radius:50%;
+  border:1px solid #ffffff70;
+  background:linear-gradient(145deg,#ffffff26,#ffffff08);
+  box-shadow:0 0 0 8px #ffffff0b,0 12px 28px #00112d55,inset 0 0 24px #ffffff10;
+}
+.clock-face .tick {
+  position:absolute;
+  left:calc(50% - 1px);
+  top:8px;
+  width:2px;
+  height:9px;
+  border-radius:3px;
+  background:#ffffffa8;
+  transform-origin:1px calc(clamp(128px,28vw,174px)/2 - 8px);
+}
+.clock-face .tick.major {
+  height:14px;
+  width:3px;
+  left:calc(50% - 1.5px);
+  background:#fff;
+}
+.clock-hand {
+  position:absolute;
+  left:50%;
+  bottom:50%;
+  border-radius:8px;
+  transform-origin:50% 100%;
+  box-shadow:0 0 8px #06193640;
+}
+.clock-hand.hour { width:5px; height:27%; background:#fff; }
+.clock-hand.minute { width:3px; height:36%; background:#8fe5ff; }
+.clock-hand.second { width:2px; height:39%; background:#ffcb75; }
+.clock-pin {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:11px;
+  height:11px;
+  border:2px solid #15365e;
+  border-radius:50%;
+  background:#fff;
+  transform:translate(-50%,-50%);
+  z-index:2;
+}
+.clock-info { position:relative; z-index:1; text-align:center; min-width:220px; }
+.clock-eyebrow {
+  margin:0 0 7px;
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:#aeeaff;
+}
+.clock-time {
+  font-family:"Space Grotesk",sans-serif;
+  font-size:clamp(2.7rem,8vw,4.5rem);
+  font-weight:700;
+  line-height:1;
+  letter-spacing:-.065em;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 3px 18px #00112d66;
+}
+.clock-date { margin-top:12px; font-size:clamp(.9rem,2.4vw,1.05rem); font-weight:600; color:#e4f7ff; }
+.clock-zone {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  margin-top:13px;
+  padding:7px 12px;
+  border:1px solid #ffffff38;
+  border-radius:999px;
+  background:#ffffff12;
+  font-size:.75rem;
+  color:#c9efff;
+}
+.clock-live-dot { width:7px; height:7px; border-radius:50%; background:#6fffc1; box-shadow:0 0 10px #6fffc1; }
+
+/* PROGRAMA DEL DIA */
+.today {
+  margin:24px 0 32px;
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:22px;
+  overflow:hidden;
+  background:linear-gradient(145deg,rgba(233,239,247,.98),rgba(205,219,234,.97));
+  box-shadow:0 18px 38px rgba(30,48,78,.24),inset 0 1px 0 #ffffffc9;
+}
+.today-label {
+  text-align:center;
+  padding:12px;
+  background:linear-gradient(105deg,#b7d5eb,#95bce0 52%,#b7a9d2);
+  color:#17385f;
+  font-weight:900;
+  letter-spacing:.08em;
+}
+.today h2 {
+  margin:0;
+  padding:14px;
+  text-align:center;
+  background:linear-gradient(105deg,#397cab,#246394 55%,#625a91);
+  color:#fff;
+  border-block:1px solid #254b7d;
+  text-transform:uppercase;
+  font-size:1.15rem;
+}
+
+/* CONTROLES */
+.font-controls {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:40px;
+  max-width:100%;
+  padding:5px 10px;
+  background:linear-gradient(135deg,#e4f5ff,#b8e5fa);
+  border:2px solid var(--neon);
+  border-radius:12px;
+}
+.font-label { flex:0 0 auto; color:#12345b; font-size:12px; font-weight:900; }
+.font-label-big { font-size:21px; }
+#fontSlider {
+  display:block;
+  width:7cm;
+  min-width:7cm;
+  height:18px;
+  padding:0;
+  margin:0;
+  accent-color:#1739db;
+  cursor:ew-resize;
+}
+#fontValue { min-width:48px; color:#12345b; font-size:12px; font-weight:900; }
+.voice-control { display:flex; align-items:center; gap:7px; font-weight:700; }
+.toolbar select {
+  max-width:260px;
+  border:2px solid var(--neon);
+  border-radius:8px;
+  padding:9px 10px;
+  background:#f5fbff;
+  color:#18212b;
+  font:inherit;
+}
+
+/* TABLAS */
+.schedule { width:100%; border-collapse:collapse; table-layout:fixed; background:#f4fbff; }
+.schedule th,.schedule td {
+  border:1px solid #25468c;
+  padding:6px 7px;
+  text-align:center;
+  font-size:clamp(.76rem,1.6vw,.98rem);
+  line-height:1.2;
+  font-weight:750;
+  letter-spacing:.015em;
+}
+.schedule td { color:#142a40; overflow-wrap:anywhere; }
+.schedule th { background:linear-gradient(110deg,#0868ae,#138bd0); color:#fff; text-transform:uppercase; }
+.schedule .time-row td { background:linear-gradient(110deg,#0868ae,#138bd0); color:#fff; text-transform:uppercase; font-family:"Space Grotesk","DM Sans",Arial,sans-serif; font-weight:800; letter-spacing:.045em; }
+.schedule .peach td { background:#f4c2a8; }
+.schedule .sky td { background:#91d8ef; }
+.schedule .gray td { background:#aaa; }
+.schedule .light td { background:#d7d7d7; }
+.schedule .no-preaching { background:#fff0ef; }
+.no-preaching-badge { display:inline-block; padding:3px 10px; border:1px solid #b42318; border-radius:999px; background:linear-gradient(135deg,#e7473e,#b91f2c); color:#fff; font-family:"Space Grotesk","DM Sans",Arial,sans-serif; font-size:.82em; font-weight:900; letter-spacing:.075em; line-height:1.2; text-shadow:0 1px 1px #711a1a70; box-shadow:0 2px 5px #761c222e,inset 0 1px 0 #ffffff55; white-space:nowrap; }
+
+/* SEMANA */
+.day-heading {
+  margin:0 0 16px;
+  padding:15px 18px;
+  background:linear-gradient(105deg,#285f8e 0%,#477fa9 55%,#716894 100%);
+  color:#f7fbff;
+  border:1px solid #ffffffa8;
+  border-radius:16px;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  box-shadow:0 12px 26px rgba(25,45,77,.22);
+}
+.day-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+  align-items:start;
+}
+.calendar-carousel-controls { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:14px; margin:0 0 10px; }
+.calendar-carousel-controls button { width:42px; height:42px; padding:0; border-radius:13px; background:linear-gradient(135deg,#e0f3ff,#a9d8f1); color:#105581; font-size:1.8rem; line-height:1; }
+.calendar-select-label { display:grid; gap:3px; color:#174c70; font-size:.68rem; font-weight:900; letter-spacing:.04em; text-transform:uppercase; }
+.calendar-select-label select { min-width:112px; padding:8px 10px; border:1px solid #93bcd5; border-radius:10px; background:#f4fbff; color:#174c70; font:800 .9rem "DM Sans",Arial,sans-serif; }
+.calendar-legend { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 17px; margin:0 0 12px; color:#49677d; font-size:.73rem; font-weight:750; }
+.calendar-legend span { display:inline-flex; align-items:center; gap:6px; }
+.legend-dot { width:10px; height:10px; border-radius:50%; }
+.legend-dot.open { background:#1289c8; box-shadow:0 0 0 3px #1289c825; }
+.legend-dot.locked { background:#aab5bf; }
+.legend-dot.today { background:#d5253b; box-shadow:0 0 0 3px #d5253b25; }
+.calendar-grid { display:flex; gap:0; overflow-x:auto; overscroll-behavior-x:contain; scroll-behavior:smooth; scroll-snap-type:x mandatory; scrollbar-width:none; padding:3px 2px 10px; }
+.calendar-grid::-webkit-scrollbar { display:none; }
+.calendar-month { flex:0 0 100%; min-width:0; overflow:hidden; background:linear-gradient(135deg,#b8edf7 0%,#8fd9ed 46%,#b5a0e4 100%); border:1px solid #83c8df; border-radius:21px; box-shadow:0 14px 30px rgba(30,72,105,.18),inset 0 1px 0 #fff; scroll-snap-align:start; scroll-snap-stop:always; }
+.calendar-month h3 { margin:0; padding:15px 14px; background:linear-gradient(110deg,#115b91,#1689c4 54%,#39a9d0); color:#fff; text-align:center; font-family:"Space Grotesk","DM Sans",Arial,sans-serif; font-size:1rem; font-weight:800; letter-spacing:.02em; text-transform:capitalize; }
+.calendar-weekdays,.calendar-days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; padding:8px; }
+.calendar-weekdays { padding-bottom:0; }
+.calendar-weekdays span { color:#52718a; font-size:.7rem; font-weight:900; text-align:center; text-transform:uppercase; }
+.calendar-day,.calendar-empty { min-width:0; aspect-ratio:1; }
+.calendar-day { display:flex; align-items:center; justify-content:center; border:1px solid #c6d4df; border-radius:12px; background:linear-gradient(145deg,#f0f3f6,#e2e8ed); color:#788896; font:750 .88rem "DM Sans",Arial,sans-serif; }
+button.calendar-day { padding:0; }
+.calendar-day.available { border-color:#83c5e6; background:linear-gradient(145deg,#e1f6ff,#b4e2f6); color:#124b6c; cursor:pointer; box-shadow:0 2px 5px #124b6b20; transition:transform .15s ease,background .15s ease,box-shadow .15s ease; }
+.calendar-day.available:hover { transform:translateY(-3px) scale(1.04); box-shadow:0 7px 14px #124b6b30; }
+.calendar-day.available.selected { border:2px solid #064c7a; background:linear-gradient(145deg,#0877bd,#07548e); color:#fff; box-shadow:0 0 0 3px #1599d32e; }
+.calendar-day.sunday { color:#a2aab2; background:#f0f1f2; }
+.calendar-day.today-marked { position:relative; aspect-ratio:auto; min-height:52px; flex-direction:column; gap:1px; overflow:visible; border:1px solid transparent; background:transparent; color:#b9132b; box-shadow:none; z-index:1; }
+.calendar-day.today-marked::before,.calendar-day.today-marked::after { content:""; position:absolute; inset:2px -3px; border:2.5px solid #d5253b; border-radius:48% 53% 47% 55% / 53% 46% 56% 48%; transform:rotate(-9deg) scale(.88); pointer-events:none; animation:drawTodayCircle .7s cubic-bezier(.18,.75,.25,1) both,pulseTodayCircle 2.8s ease-in-out .7s infinite; }
+.calendar-day.today-marked::after { inset:0 -5px 4px 0; border-width:1.3px; border-color:#ec6571; border-radius:53% 47% 54% 45% / 47% 55% 45% 53%; transform:rotate(7deg) scale(.92); animation:drawTodayCircle .85s cubic-bezier(.18,.75,.28,1) .08s both; }
+.calendar-today-tag { color:#b9132b; font-size:.49rem; font-weight:1000; letter-spacing:.07em; line-height:1; }
+.calendar-day.sunday.today-marked { background:transparent; color:#a51c2c; }
+.calendar-today-action { display:flex; justify-content:center; margin:3px 0 12px; }
+.calendar-today-action:empty { display:none; }
+.calendar-today-action button { position:relative; padding:12px 22px 12px 42px; border-color:#aa1729; border-radius:999px; background:linear-gradient(120deg,#ed4357,#b9132b 68%,#98182b); color:#fff; font-size:.9rem; font-weight:900; letter-spacing:.015em; box-shadow:0 7px 18px #94182c35,inset 0 1px 0 #ffffff55; animation:todayActionPulse 2.2s ease-in-out infinite; }
+.calendar-today-action button::before { content:"↗"; position:absolute; left:15px; top:50%; font-size:1.15rem; transform:translateY(-50%); animation:todayArrowNudge 1.2s ease-in-out infinite; }
+.calendar-today-action button:disabled { cursor:not-allowed; opacity:.7; }
+.calendar-today-action button:disabled::before { content:"×"; animation:none; }
+.calendar-stage { position:relative; isolation:isolate; }
+.calendar-detail { position:absolute; inset:0; z-index:5; min-height:100%; max-height:min(78vh,760px); overflow-y:auto; margin:0; padding:20px; border:1px solid #83c8df; border-radius:21px; background-color:#a8e1ef; background-image:linear-gradient(rgba(38,112,154,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(38,112,154,.14) 1px,transparent 1px),linear-gradient(135deg,#b5eaf6 0%,#86d3eb 48%,#ac96df 100%); background-size:22px 22px,22px 22px,100% 100%; box-shadow:0 18px 48px rgba(55,60,111,.28),inset 0 1px 0 #ffffffd9; backdrop-filter:blur(12px); animation:calendarDetailIn .32s cubic-bezier(.2,.75,.25,1) both; }
+.calendar-detail:empty,.calendar-detail[hidden] { display:none; }
+.calendar-detail-close { display:block; margin:0 0 10px auto; padding:7px 12px; border:1px solid #86b3cd; border-radius:999px; background:#e4f4fc; color:#17577d; box-shadow:none; font-size:.78rem; }
+.calendar-detail-close:hover { box-shadow:0 4px 10px #174f7025; }
+.calendar-detail table { margin-bottom:8px; }
+.calendar-detail h2 { margin:0 0 12px; padding:3px 8px 10px; color:#12547f; text-align:center; font-family:"Space Grotesk","DM Sans",Arial,sans-serif; }
+.calendar-detail p { margin:8px 0; text-align:center; color:#4d6577; font-weight:650; }
+.calendar-detail .schedule td { background-color:#fffefa; background-image:linear-gradient(rgba(67,124,157,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(67,124,157,.13) 1px,transparent 1px); background-size:18px 18px; border-color:#7893a5; color:#182b3b; }
+.calendar-detail .schedule .time-row td { background-color:#0877bd; background-image:linear-gradient(110deg,#0868ae,#138bd0); color:#fff; }
+@keyframes drawTodayCircle { from { opacity:0; transform:rotate(-9deg) scale(.62); } to { opacity:1; transform:rotate(-9deg) scale(1); } }
+@keyframes pulseTodayCircle { 0%,100% { filter:drop-shadow(0 0 0 #d5253b00); } 50% { filter:drop-shadow(0 0 4px #d5253b80); } }
+@keyframes todayActionPulse { 0%,100% { transform:scale(1); box-shadow:0 7px 18px #94182c35,inset 0 1px 0 #ffffff55; } 50% { transform:scale(1.025); box-shadow:0 9px 24px #94182c4a,inset 0 1px 0 #ffffff66; } }
+@keyframes todayArrowNudge { 0%,100% { transform:translateY(-50%) translate(0,0); } 50% { transform:translateY(-50%) translate(2px,-2px); } }
+@keyframes calendarDetailIn { from { opacity:0; transform:translateY(8px) scale(.99); } to { opacity:1; transform:translateY(0) scale(1); } }
+.day-card {
+  min-width:0;
+  overflow:hidden;
+  height:max-content;
+  background:linear-gradient(145deg,#dce5ef,#becddd);
+  border:1px solid rgba(255,255,255,.86);
+  border-radius:19px;
+  box-shadow:0 16px 30px rgba(30,48,78,.24),inset 0 1px 0 #ffffffc9;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.day-card h3 {
+  margin:0;
+  padding:15px;
+  background:linear-gradient(105deg,#5793bf 0%,#377da9 55%,#8075a5 100%);
+  color:#fff;
+  border-bottom:1px solid rgba(24,60,101,.5);
+  text-align:center;
+  text-transform:uppercase;
+  font-size:1rem;
+  letter-spacing:.035em;
+}
+.day-card:hover { transform:translateY(-3px); box-shadow:0 21px 38px rgba(30,48,78,.3); }
+#listenButton { display:block; margin:16px auto 18px; padding:12px 20px; }
+.missing-info { padding:12px; text-align:center; font-weight:bold; }
+
+/* MODO OSCURO */
+body.dark { background:linear-gradient(135deg,#18232d,#203541,#294958) fixed; color:#f3f8ff; }
+.dark h2 { color:#e9f8ff; }
+.dark .today,.dark .day-card { background:#253b49; color:#f3f8ff; border-color:#294fff; }
+.dark .titulo-programa h1 { background:linear-gradient(135deg,#253b49,#31566b); color:#effaff; border-color:#294fff; }
+.dark .day-heading { background:#25485b; color:#e9f8ff; border-color:#294fff; }
+.dark .today-label { background:#31566b; color:#effaff; }
+.dark .today h2,.dark .day-card h3 { background:linear-gradient(90deg,#397fa2,#55b9e6,#397fa2); color:white; }
+.dark .toolbar select { background:#253b49; color:#f3f8ff; border-color:#5474ff; }
+.dark .font-controls { background:#294958; border-color:#5474ff; }
+.dark .font-label,.dark #fontValue { color:white; }
+.dark .schedule td { color:#10263b; }
+.dark .schedule .time-row td { color:#10294a; }
+.dark .clock-card {
+  border-color:#5474ff;
+  background:radial-gradient(circle at 15% 10%,#245e83 0,transparent 38%),linear-gradient(135deg,#070e24,#142d54 55%,#16445a);
+}
+.dark .calendar-carousel-controls button { background:linear-gradient(135deg,#29495d,#1d3445); color:#d1e7f3; border-color:#547187; }
+.dark .calendar-select-label { color:#d1e7f3; }
+.dark .calendar-select-label select { background:#1e3547; color:#f3f8ff; border-color:#527187; }
+.dark .calendar-legend { color:#c2d6e3; }
+.dark .calendar-month { background:linear-gradient(135deg,#183c50 0%,#24516a 48%,#443e66 100%); border-color:#55758c; }
+.dark .calendar-month h3 { background:linear-gradient(110deg,#245d7d,#277fa5 54%,#328aaa); }
+.dark .calendar-weekdays span { color:#d1e7f3; }
+.dark .calendar-day { border-color:#4c6272; background:#33495a; color:#c0ccd5; }
+.dark .calendar-day.available { border-color:#57a9d0; background:linear-gradient(145deg,#275d7a,#214a65); color:#e6f7ff; }
+.dark .calendar-day.available.selected { background:linear-gradient(145deg,#0877bd,#07548e); color:#fff; }
+.dark .calendar-day.sunday { color:#83919d; background:#2a3945; }
+.dark .calendar-day.today-marked { border-color:transparent; background:transparent; color:#ff8390; }
+.dark .calendar-day.today-marked::before,.dark .calendar-day.today-marked::after { border-color:#ff6474; }
+.dark .calendar-day.today-marked::after { border-color:#ff9aa4; }
+.dark .calendar-day.sunday.today-marked { background:transparent; color:#ffb4ba; }
+.dark .calendar-today-tag { color:#ff9aa4; }
+.dark .calendar-detail { background-color:#24516a; background-image:linear-gradient(rgba(169,218,242,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(169,218,242,.12) 1px,transparent 1px),linear-gradient(135deg,#183c50 0%,#24516a 48%,#443e66 100%); background-size:22px 22px,22px 22px,100% 100%; border-color:#55758c; }
+.dark .calendar-detail h2,.dark .calendar-detail p { color:#d1e7f3; }
+.dark .calendar-detail-close { background:#29495d; color:#d1e7f3; border-color:#547187; }
+.dark .calendar-today-action button { border-color:#ff7581; background:linear-gradient(135deg,#d8374a,#94172b); }
+.dark .settings-toggle { background:linear-gradient(135deg,#263f54,#1a3044); color:#e8f7ff; border-color:#49677c; }
+.dark .settings-panel { background:rgba(23,40,54,.98); border-color:#3b5b70; }
+.dark .settings-heading,.dark .settings-group-title,.dark .settings-panel .toolbar-select-label,.dark .settings-panel .theme-setting p { color:#e1f4ff; }
+.dark .settings-description { color:#b2cad9; }
+.dark .settings-group { border-color:#3b586b; }
+.dark .settings-panel select { background:#1e3547; color:#f3f8ff; border-color:#527187; }
+.dark .settings-panel .font-controls { background:#294958; border-color:#5474ff; }
+.dark .settings-panel .font-label,.dark .settings-panel #fontValue { color:#fff; }
+.dark .page-kicker,.dark .page-subtitle { color:#c1e8f8; }
+
+/* ESTADO DE RED Y PERSONALIZACION */
+.network-status-wrap { display:flex; justify-content:flex-start; margin:0 0 12px; }
+.network-status {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 13px;
+  border:1px solid #cbd5df;
+  border-radius:999px;
+  background:#edf0f3;
+  color:#596675;
+  font-size:.82rem;
+  font-weight:800;
+  box-shadow:0 4px 12px #142e4b12;
+}
+.network-status-dot { width:9px; height:9px; border-radius:50%; background:#89939e; }
+.network-status.online { color:#07539a; background:#e4f3ff; border-color:#8bc8f4; }
+.network-status.online .network-status-dot { background:#1688df; box-shadow:0 0 0 4px #1688df20; }
+.network-status.offline { color:#596675; background:#edf0f3; border-color:#cbd5df; }
+.network-status.offline .network-status-dot { background:#89939e; }
+.network-status.checking { color:#596675; background:#f1f3f5; }
+
+.setting-check {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:#244b6d;
+  font-size:.9rem;
+  font-weight:650;
+}
+.setting-check input { width:17px; height:17px; accent-color:#1688df; }
+.setting-range { display:grid; gap:6px; color:#244b6d; font-size:.9rem; font-weight:650; }
+.setting-range input[type="range"] { width:100%; accent-color:#1688df; }
+.setting-range output { color:#60788b; font-size:.8rem; }
+.setting-range select { width:100%; }
+
+body.no-card-shadows .clock-card,
+body.no-card-shadows .today,
+body.no-card-shadows .day-card { box-shadow:none !important; }
+
+body.high-contrast { color:#071421; }
+body.high-contrast .today,
+body.high-contrast .day-card { border-width:4px; border-color:#071f55; }
+
+body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after {
+  animation-duration:.01ms !important;
+  animation-iteration-count:1 !important;
+  transition-duration:.01ms !important;
+  scroll-behavior:auto !important;
+}
+
+body.card-color-green { --neon:#147a4b; }
+body.card-color-violet { --neon:#6541a5; }
+body.card-color-rose { --neon:#a83262; }
+body.card-color-blue { --neon:#102a91; }
+
+body.card-spacing-compact .day-grid { gap:8px; }
+body.card-spacing-normal .day-grid { gap:18px; }
+body.card-spacing-relaxed .day-grid { gap:28px; }
+
+body.card-border-1 .today, body.card-border-1 .day-card, body.card-border-1 .day-heading { border-width:1px; }
+body.card-border-2 .today, body.card-border-2 .day-card, body.card-border-2 .day-heading { border-width:2px; }
+body.card-border-3 .today, body.card-border-3 .day-card, body.card-border-3 .day-heading { border-width:3px; }
+body.card-border-4 .today, body.card-border-4 .day-card, body.card-border-4 .day-heading { border-width:4px; }
+
+body.hide-clock .clock-card { display:none; }
+body.hide-today .today { display:none; }
+body.hide-week .day-heading,body.hide-week #weekGrid,body.hide-week #calendarDayDetail,body.hide-week #calendarTodayAction,body.hide-week .calendar-carousel-controls,body.hide-week .calendar-legend { display:none; }
+
+.dark .setting-check,.dark .setting-range { color:#e1f4ff; }
+.dark .setting-range output { color:#b2cad9; }
+.dark .network-status.offline { color:#c4cbd3; background:#34414c; border-color:#596875; }
+.dark .network-status.online { color:#9bd4ff; background:#173d5b; border-color:#367fb2; }
+
+@media(max-width:600px) {
+  .container { padding:14px 12px 30px; }
+  .toolbar { justify-content:flex-end; margin-bottom:8px; }
+  .settings-panel { right:0; padding:15px; }
+  .page-intro { margin-bottom:16px; }
+  .clock-card { margin:16px 0 20px; }
+  .toolbar select { width:100%; max-width:none; }
+  .font-controls { width:100%; overflow-x:auto; }
+  .day-grid { grid-template-columns:1fr; gap:16px; }
+  .schedule th,.schedule td { padding:6px 4px; font-size:.74rem; }
+  .today { margin:14px 0 22px; }
+  .network-status-wrap { margin-bottom:10px; }
+}
+@media(min-width:601px) and (max-width:900px) {
+  .day-grid { grid-template-columns:1fr; }
+}
+@media(max-width:480px) {
+  .clock-card { gap:20px; border-radius:19px; }
+  .clock-info { min-width:0; width:100%; }
+  .clock-face { width:132px; }
+  .clock-face .tick { transform-origin:1px 58px; }
+  .clock-face .tick.major { transform-origin:1.5px 58px; }
+  .clock-time { font-size:clamp(2.8rem,14vw,3.7rem); }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+  <!-- ESTADO DE INTERNET -->
+  <div class="network-status-wrap">
+    <div id="networkStatus" class="network-status checking" role="status" aria-live="polite">
+      <span class="network-status-dot"></span>
+      <span id="networkStatusText">Comprobando conexión…</span>
+    </div>
+  </div>
+
+  <!-- CONFIGURACION -->
+  <div class="toolbar">
+    <button id="settingsToggle" class="settings-toggle" type="button"
+      aria-expanded="false" aria-controls="settingsPanel" aria-label="Abrir configuración">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4L7.3 15a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z" transform="translate(-1 -1) scale(1.08)"></path>
+      </svg>
+      <span>Configuración</span>
+    </button>
+
+    <section class="settings-panel" id="settingsPanel" aria-label="Configuración de la página" hidden>
+      <h2 class="settings-heading">Ajustes de la página</h2>
+      <p class="settings-description">Personaliza la apariencia y la lectura. Los cambios se aplican al instante.</p>
+
+      <div class="settings-group">
+        <h3 class="settings-group-title">Apariencia</h3>
+        <div class="theme-setting">
+          <p>Modo de color</p>
+          <button id="themeButton" type="button">Modo oscuro</button>
+        </div>
+        <div class="font-controls" aria-label="Tamaño de letra">
+          <span class="font-label">A</span>
+          <input type="range" id="fontSlider" min="8" max="96" step="0.1" value="16">
+          <span class="font-label font-label-big">A</span>
+          <output id="fontValue">100%</output>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3 class="settings-group-title">Personalización de tarjetas</h3>
+        <label class="setting-check"><input type="checkbox" id="showClockSetting" checked> Mostrar reloj</label>
+        <label class="setting-check"><input type="checkbox" id="showTodaySetting" checked> Mostrar programa del día</label>
+        <label class="setting-check"><input type="checkbox" id="showWeekSetting" checked> Mostrar calendario anual</label>
+        <label class="setting-check"><input type="checkbox" id="shadowSetting" checked> Mostrar sombras</label>
+
+        <label class="setting-range">
+          <span>Separación entre tarjetas</span>
+          <select id="spacingSetting">
+            <option value="compact">Compacta</option>
+            <option value="normal" selected>Normal</option>
+            <option value="relaxed">Amplia</option>
+          </select>
+        </label>
+
+        <label class="setting-range">
+          <span>Grosor de los bordes</span>
+          <select id="borderSetting">
+            <option value="1">Fino</option>
+            <option value="2">Medio</option>
+            <option value="3" selected>Grueso</option>
+            <option value="4">Muy grueso</option>
+          </select>
+        </label>
+
+        <label class="setting-range">
+          <span>Color de las tarjetas</span>
+          <select id="cardColorSetting">
+            <option value="blue" selected>Azul</option>
+            <option value="green">Verde</option>
+            <option value="violet">Violeta</option>
+            <option value="rose">Rosa</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="settings-group">
+        <h3 class="settings-group-title">Accesibilidad</h3>
+        <label class="setting-check"><input type="checkbox" id="highContrastSetting"> Contraste alto</label>
+        <label class="setting-check"><input type="checkbox" id="reduceMotionSetting"> Reducir animaciones</label>
+        <p class="settings-description">Estas opciones facilitan la lectura y el uso de la página.</p>
+      </div>
+
+      <div class="settings-group">
+        <h3 class="settings-group-title">Lectura por voz</h3>
+        <label class="voice-control">
+          <span class="toolbar-select-label">Voz para leer el programa</span>
+          <select id="voiceSelect">
+            <option value="auto">Automática</option>
+          </select>
+        </label>
+      </div>
+    </section>
+  </div>
+
+  <!-- ENCABEZADO -->
+  <header class="page-intro">
+    <p class="page-kicker">Congregación Linderos</p>
+
+    <div class="titulo-programa">
+      <img src="jw.png" alt="Logo JW" class="logo-jw">
+      <h1>Predicación Pública Congregación Linderos</h1>
+    </div>
+
+    <p class="page-subtitle">Consulta la hora actual, revisa el programa del día y encuentra fácilmente los horarios de toda la semana.</p>
+  </header>
+
+  <!-- RELOJ -->
+  <section class="clock-card" aria-label="Hora actual de Chile">
+    <div class="clock-face" id="clockFace" aria-hidden="true">
+      <span class="clock-hand hour" id="clockHour"></span>
+      <span class="clock-hand minute" id="clockMinute"></span>
+      <span class="clock-hand second" id="clockSecond"></span>
+      <span class="clock-pin"></span>
+    </div>
+
+    <div class="clock-info">
+      <p class="clock-eyebrow">Hora actual</p>
+      <div class="clock-time" id="clockTime">--:--:--</div>
+      <div class="clock-date" id="clockDate">Cargando fecha…</div>
+      <div class="clock-zone">
+        <span class="clock-live-dot"></span>
+        Hora de Chile continental
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMA DEL DIA -->
+  <section class="today" aria-live="polite">
+    <div class="today-label">PROGRAMA DEL DÍA</div>
+    <div id="todayContent"></div>
+    <button id="listenButton" type="button">🔊 Escuchar programa</button>
+  </section>
+
+  <!-- PROGRAMA SEMANAL -->
+  <h2 class="day-heading">Calendario 2026–2027</h2>
+  <div class="calendar-carousel-controls">
+    <button id="calendarPrev" type="button" aria-label="Mes anterior">‹</button>
+    <label class="calendar-select-label">Año
+      <select id="calendarYearSelect" aria-label="Elegir año"><option value="2026">2026</option><option value="2027">2027</option></select>
+    </label>
+    <label class="calendar-select-label">Mes
+      <select id="calendarMonthSelect" aria-label="Elegir mes"></select>
+    </label>
+    <button id="calendarNext" type="button" aria-label="Mes siguiente">›</button>
+  </div>
+  <div class="calendar-legend" aria-label="Leyenda del calendario">
+    <span><i class="legend-dot open"></i>Semana disponible</span>
+    <span><i class="legend-dot locked"></i>Bloqueado</span>
+    <span><i class="legend-dot today"></i>Hoy</span>
+  </div>
+  <div class="calendar-today-action" id="calendarTodayAction"></div>
+  <div class="calendar-stage">
+    <section class="calendar-grid" id="weekGrid" aria-label="Calendario de diciembre de 2026 y todos los meses de 2027"></section>
+    <section class="calendar-detail" id="calendarDayDetail" aria-live="polite" hidden></section>
+  </div></main>
+
+<script>
+'use strict';
+
+/* PROGRAMA SEMANAL */
+const programa = [
+  {
+    date:'2026-12-28',
+    day:'Lunes',
+    items:[
+      ['09:30 a 11:30','','','','header'],
+      ['','Casa Hrna Doris','Doris Salazar','Barbara Castro','light']
+    ]
+  },
+  {
+    date:'2026-12-29',
+    day:'Martes',
+    items:[
+      ['07:30 a 09:00','','','','header'],
+      ['','Colegio Cardenal R. Silva H.','Sin PP','Sin PP','peach'],
+      ['','Colegio Tec. Don Bosco','Sin PP','Sin PP','peach'],
+      ['09:30 a 11:30','','','','header'],
+      ['','Departamentos lado A. Neghme','Blanca de Brañez','Raquel Brañez','gray'],
+      ['','Departamentos lado A. Lagos','Sin PP','Sin PP','gray'],
+      ['','Casa Hrna Doris','Doris Salazar','Adrian Gonzalez','gray']
+    ]
+  },
+  {
+    date:'2026-12-30',
+    day:'Miércoles',
+    items:[
+      ['09:30 a 11:30','','','','header'],
+      ['','A. Neghme/Cancha Rayada','Angel Medina','Luis Troncoso','sky'],
+      ['','A. Neghme/Cancha Rayada','Virginia Cespedes','Mireya Pasten','sky'],
+      ['','Casa Hrna Doris','Doris Salazar','Ivette de Guerrero','light']
+    ]
+  },
+  {
+    date:'2026-12-31',
+    day:'Jueves',
+    items:[
+      ['07:30 a 09:00','','','','header'],
+      ['','Colegio Cardenal R. Silva H.','Sin PP','Sin PP','peach'],
+      ['','Colegio Tec. Don Bosco','Sin PP','Sin PP','peach'],
+      ['09:30 a 11:30','','','','header'],
+      ['','Departamentos lado A. Neghme','Erika Castro','Tomasa Ramos','gray'],
+      ['','Departamentos lado A. Lagos','Sin PP','Sin PP','gray'],
+      ['','Casa Hrna Doris','Doris Salazar','Mery Ramirez','gray']
+    ]
+  },
+  {
+    date:'2027-01-01',
+    day:'Viernes',
+    items:[
+      ['09:30 a 11:30','','','','header'],
+      ['','A. Neghme/Cancha Rayada','Sin PP','Sin PP','sky'],
+      ['','A. Neghme/Cancha Rayada','Sin PP','Sin PP','sky'],
+      ['','Casa Hrna Doris','Sin PP','Sin PP','light']
+    ]
+  },
+  {
+    date:'2027-01-02',
+    day:'Sábado',
+    items:[
+      ['08:00 a 10:00','','','','header'],
+      ['','Neghme/Robinson Rojas','Jessica Cortéz','Danitza Beltrán','sky'],
+      ['10:00 a 12:00','','','','header'],
+      ['','Cementerio Parque de la Paz','Sin PP','Sin PP','light'],
+      ['10:00 a 12:00','','','','header'],
+      ['','Plaza Megillones/Linderos','Sin PP','Sin PP','sky']
+    ]
+  }
+];
+
+/* FECHA Y HORA DE CHILE */
+function datosHoraChile() {
+  const partes = new Intl.DateTimeFormat('en-GB', {
+    timeZone:'America/Santiago',
+    year:'numeric',
+    month:'2-digit',
+    day:'2-digit',
+    hour:'2-digit',
+    hourCycle:'h23'
+  }).formatToParts(new Date());
+
+  const resultado = {};
+
+  partes.forEach(parte => {
+    if (parte.type !== 'literal') {
+      resultado[parte.type] = parte.value;
+    }
+  });
+
+  return resultado;
+}
+
+/* CAMBIO DE PROGRAMA A LAS 13:00 */
+function fechaProgramaIso() {
+  const ahora = datosHoraChile();
+
+  const fecha = new Date(Date.UTC(
+    Number(ahora.year),
+    Number(ahora.month) - 1,
+    Number(ahora.day)
+  ));
+
+  if (Number(ahora.hour) >= 13) {
+    fecha.setUTCDate(fecha.getUTCDate() + 1);
+  }
+
+  return [
+    fecha.getUTCFullYear(),
+    String(fecha.getUTCMonth() + 1).padStart(2,'0'),
+    String(fecha.getUTCDate()).padStart(2,'0')
+  ].join('-');
+}
+
+function esProgramaDeManana() {
+  return Number(datosHoraChile().hour) >= 13;
+}
+
+function fmtDate(iso) {
+  return new Intl.DateTimeFormat('es-CL',{
+    day:'2-digit',
+    month:'2-digit',
+    year:'numeric',
+    timeZone:'UTC'
+  }).format(new Date(iso+'T12:00:00Z'));
+}
+
+function nombreDiaDesdeISO(iso) {
+  return new Intl.DateTimeFormat('es-CL',{
+    weekday:'long',
+    timeZone:'UTC'
+  }).format(new Date(iso+'T12:00:00Z'));
+}
+
+/* PROTECCION DE TEXTO HTML */
+function escaparHTML(texto) {
+  return String(texto).replace(/[&<>"']/g,caracter => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[caracter]);
+}
+
+/* GENERAR FILAS */
+function renderRows(items) {
+  let filas = '';
+
+  for (const item of items) {
+    const [hora,lugar,a,b,color] = item;
+
+    if (color === 'header') {
+      filas += `
+        <tr class="time-row">
+          <td>${escaparHTML(hora)}</td>
+          <td>HERMANO/A</td>
+          <td>HERMANO/A</td>
+        </tr>`;
+      continue;
+    }
+
+    filas += `
+      <tr class="${escaparHTML(color)}">
+        <td>${escaparHTML(lugar)}</td>
+        <td class="${a==='Sin PP'?'no-preaching':''}">${a==='Sin PP'?'<span class="no-preaching-badge">SIN PP</span>':escaparHTML(a)}</td>
+        <td class="${b==='Sin PP'?'no-preaching':''}">${b==='Sin PP'?'<span class="no-preaching-badge">SIN PP</span>':escaparHTML(b)}</td>
+      </tr>`;
+  }
+
+  return filas;
+}
+
+/* GENERAR TABLA */
+function makeTable(day) {
+  return `
+    <table class="schedule">
+      <colgroup>
+        <col style="width:50%">
+        <col style="width:25%">
+        <col style="width:25%">
+      </colgroup>
+      <tbody>${renderRows(day.items)}</tbody>
+    </table>`;
+}
+
+/* MOSTRAR PROGRAMA */
+function renderPrograma() {
+  const esManana = esProgramaDeManana();
+  const fecha = fechaProgramaIso();
+  const dia = programa.find(x => x.date === fecha);
+
+  document.querySelector('.today-label').textContent =
+    esManana ? 'PROGRAMA DE MAÑANA' : 'PROGRAMA DE HOY';
+
+  document.getElementById('todayContent').innerHTML = dia
+    ? `<h2>${dia.day} · ${fmtDate(dia.date)}</h2>${makeTable(dia)}`
+    : `<h2>${nombreDiaDesdeISO(fecha)} · ${fmtDate(fecha)}</h2>
+       <p class="missing-info">No hay información guardada para este día.</p>`;
+
+  document.getElementById('weekGrid').innerHTML = programa.map(day =>
+    `<article class="day-card">
+      <h3>${day.day} · ${fmtDate(day.date)}</h3>
+      ${makeTable(day)}
+    </article>`
+  ).join('');
+}
+
+/* CALENDARIO ANUAL Y DETALLE DEL DÍA */
+let fechaCalendarioSeleccionada = '';
+let mesCalendarioSeleccionado = -1;
+let calendarioDetalleAbierto = false;
+
+function isoDesdeUTC(fecha) {
+  return [fecha.getUTCFullYear(),String(fecha.getUTCMonth() + 1).padStart(2,'0'),String(fecha.getUTCDate()).padStart(2,'0')].join('-');
+}
+
+function lunesSemanaCalendario() {
+  const ahora = datosHoraChile();
+  const fecha = new Date(Date.UTC(Number(ahora.year),Number(ahora.month) - 1,Number(ahora.day)));
+  const diaSemana = fecha.getUTCDay();
+  fecha.setUTCDate(fecha.getUTCDate() + (diaSemana === 0 ? 1 : -((diaSemana + 6) % 7)));
+  return fecha;
+}
+
+function renderDetalleCalendario(iso) {
+  const detalle = document.getElementById('calendarDayDetail');
+  const dia = programa.find(item => item.date === iso);
+  const nombre = nombreDiaDesdeISO(iso);
+  detalle.innerHTML = `<button class="calendar-detail-close" type="button">Cerrar ×</button>` + (dia
+    ? `<h2>${escaparHTML(dia.day)} · ${fmtDate(iso)}</h2>${makeTable(dia)}`
+    : `<h2>${escaparHTML(nombre)} · ${fmtDate(iso)}</h2><p>No hay información guardada para este día todavía.</p>`);
+  detalle.hidden = false;
+  calendarioDetalleAbierto = true;
+  detalle.querySelector('.calendar-detail-close').addEventListener('click',() => {
+    detalle.hidden = true;
+    calendarioDetalleAbierto = false;
+  });
+}
+
+function renderCalendario() {
+  const contenedor = document.getElementById('weekGrid');
+  const lunes = lunesSemanaCalendario();
+  const ahora = datosHoraChile();
+  const fechaHoyISO = `${ahora.year}-${ahora.month}-${ahora.day}`;
+  const fechasSemana = Array.from({length:6},(_,indice) => {
+    const fecha = new Date(lunes);
+    fecha.setUTCDate(lunes.getUTCDate() + indice);
+    return isoDesdeUTC(fecha);
+  });
+  if (!fechasSemana.includes(fechaCalendarioSeleccionada)) fechaCalendarioSeleccionada = fechasSemana[0];
+
+  const encabezados = ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+  const meses = [];
+  const definicionesMes = [{anio:2026,mes:12}];
+  for (let mes = 1; mes <= 12; mes++) definicionesMes.push({anio:2027,mes});
+  const yearSelect = document.getElementById('calendarYearSelect');
+  const monthSelect = document.getElementById('calendarMonthSelect');
+
+  function cargarMeses(anio,mesElegido) {
+    const delAnio = definicionesMes.filter(item => item.anio === Number(anio));
+    monthSelect.innerHTML = delAnio.map(item => {
+      const nombre = new Intl.DateTimeFormat('es-CL',{month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(item.anio,item.mes - 1,1)));
+      return `<option value="${item.mes}">${escaparHTML(nombre)}</option>`;
+    }).join('');
+    monthSelect.value = String(mesElegido);
+  }
+
+  definicionesMes.forEach(({anio,mes},indiceMes) => {
+    const primerDia = new Date(Date.UTC(anio,mes - 1,1));
+    const cantidadDias = new Date(Date.UTC(anio,mes,0)).getUTCDate();
+    const espacios = (primerDia.getUTCDay() + 6) % 7;
+    const tituloMes = new Intl.DateTimeFormat('es-CL',{month:'long',year:'numeric',timeZone:'UTC'}).format(primerDia);
+    let celdas = '<span class="calendar-empty" aria-hidden="true"></span>'.repeat(espacios);
+
+    for (let numero = 1; numero <= cantidadDias; numero++) {
+      const fecha = new Date(Date.UTC(anio,mes - 1,numero));
+      const iso = isoDesdeUTC(fecha);
+      const esDomingo = fecha.getUTCDay() === 0;
+      const estaSemana = fechasSemana.includes(iso) && !esDomingo;
+      const esHoy = iso === fechaHoyISO;
+      const seleccionada = fechaCalendarioSeleccionada === iso;
+      const clasesHoy = esHoy ? ' today-marked' : '';
+      const marcaHoy = esHoy ? '<small class="calendar-today-tag">HOY</small>' : '';
+      if (estaSemana) {
+        celdas += `<button class="calendar-day available${seleccionada?' selected':''}${clasesHoy}" type="button" data-date="${iso}" aria-pressed="${seleccionada}" aria-label="Abrir ${escaparHTML(nombreDiaDesdeISO(iso))} ${numero} de ${escaparHTML(tituloMes)}${esHoy?', hoy: pinche aquí para ver datos':''}"><span>${numero}</span>${marcaHoy}</button>`;
+      } else {
+        celdas += `<span class="calendar-day${esDomingo?' sunday':''}${clasesHoy}"${esDomingo?' aria-label="Domingo, siempre bloqueado"':''} aria-disabled="true"><span>${numero}</span>${marcaHoy}</span>`;
+      }
+    }
+    meses.push(`<article class="calendar-month" data-month-index="${indiceMes}" data-month-title="${escaparHTML(tituloMes)}"><h3>${escaparHTML(tituloMes)}</h3><div class="calendar-weekdays" aria-hidden="true">${encabezados.map(dia => `<span>${dia}</span>`).join('')}</div><div class="calendar-days">${celdas}</div></article>`);
+  });
+
+  contenedor.innerHTML = meses.join('');
+  if (mesCalendarioSeleccionado < 0) {
+    const indiceHoy = definicionesMes.findIndex(({anio,mes}) => anio === Number(ahora.year) && mes === Number(ahora.month));
+    mesCalendarioSeleccionado = indiceHoy >= 0 ? indiceHoy : definicionesMes.length - 1;
+  }
+
+  function cargarSelectores(indice) {
+    const actual = definicionesMes[indice];
+    if (!actual) return;
+    if (yearSelect.value !== String(actual.anio)) {
+      yearSelect.value = String(actual.anio);
+      cargarMeses(actual.anio,actual.mes);
+    } else monthSelect.value = String(actual.mes);
+  }
+  function actualizarMesVisible() {
+    const centro = contenedor.scrollLeft + contenedor.clientWidth / 2;
+    const tarjetas = [...contenedor.querySelectorAll('.calendar-month')];
+    const visible = tarjetas.reduce((mejor,tarjeta) => Math.abs(tarjeta.offsetLeft + tarjeta.offsetWidth / 2 - centro) < Math.abs(mejor.offsetLeft + mejor.offsetWidth / 2 - centro) ? tarjeta : mejor);
+    mesCalendarioSeleccionado = Number(visible.dataset.monthIndex);
+    cargarSelectores(mesCalendarioSeleccionado);
+  }
+  requestAnimationFrame(() => {
+    const inicial = contenedor.querySelector(`[data-month-index="${mesCalendarioSeleccionado}"]`);
+    if (inicial) contenedor.scrollLeft = inicial.offsetLeft;
+    actualizarMesVisible();
+  });
+  contenedor.onscroll = actualizarMesVisible;
+  function irAlMes(indice) {
+    indice = Math.max(0,Math.min(definicionesMes.length - 1,indice));
+    const tarjeta = contenedor.querySelector(`[data-month-index="${indice}"]`);
+    if (!tarjeta) return;
+    mesCalendarioSeleccionado = indice;
+    cargarSelectores(indice);
+    contenedor.scrollTo({left:tarjeta.offsetLeft,behavior:'smooth'});
+  }
+  cargarMeses(definicionesMes[mesCalendarioSeleccionado].anio,definicionesMes[mesCalendarioSeleccionado].mes);
+  yearSelect.onchange = () => {
+    const anio = Number(yearSelect.value);
+    const mes = anio === 2026 ? 12 : 1;
+    cargarMeses(anio,mes);
+    irAlMes(definicionesMes.findIndex(item => item.anio === anio && item.mes === mes));
+  };
+  monthSelect.onchange = () => irAlMes(definicionesMes.findIndex(item => item.anio === Number(yearSelect.value) && item.mes === Number(monthSelect.value)));
+  document.getElementById('calendarPrev').onclick = () => irAlMes(mesCalendarioSeleccionado - 1);
+  document.getElementById('calendarNext').onclick = () => irAlMes(mesCalendarioSeleccionado + 1);
+
+  contenedor.querySelectorAll('.calendar-day.available').forEach(boton => boton.addEventListener('click',() => {
+    fechaCalendarioSeleccionada = boton.dataset.date;
+    mesCalendarioSeleccionado = Number(boton.closest('.calendar-month').dataset.monthIndex);
+    renderCalendario();
+    renderDetalleCalendario(fechaCalendarioSeleccionada);
+  }));
+
+  const accionHoy = document.getElementById('calendarTodayAction');
+  const esDomingoHoy = new Date(Date.UTC(Number(ahora.year),Number(ahora.month) - 1,Number(ahora.day))).getUTCDay() === 0;
+  accionHoy.innerHTML = esDomingoHoy ? '<button type="button" disabled>Domingo · bloqueado</button>' : `<button type="button" data-date="${fechaHoyISO}">Pinche aquí para ver datos</button>`;
+  const botonHoy = accionHoy.querySelector('button:not(:disabled)');
+  if (botonHoy) botonHoy.addEventListener('click',() => {
+    fechaCalendarioSeleccionada = fechaHoyISO;
+    const indiceHoy = definicionesMes.findIndex(({anio,mes}) => anio === Number(ahora.year) && mes === Number(ahora.month));
+    if (indiceHoy >= 0) mesCalendarioSeleccionado = indiceHoy;
+    renderCalendario();
+    renderDetalleCalendario(fechaHoyISO);
+  });
+  if (calendarioDetalleAbierto) renderDetalleCalendario(fechaCalendarioSeleccionada || isoDesdeUTC(lunes));
+}
+
+function renderPrograma() {
+  const esManana = esProgramaDeManana();
+  const fecha = fechaProgramaIso();
+  const dia = programa.find(x => x.date === fecha);
+  document.querySelector('.today-label').textContent = esManana ? 'PROGRAMA DE MAÑANA' : 'PROGRAMA DE HOY';
+  document.getElementById('todayContent').innerHTML = dia
+    ? `<h2>${dia.day} · ${fmtDate(dia.date)}</h2>${makeTable(dia)}`
+    : `<h2>${nombreDiaDesdeISO(fecha)} · ${fmtDate(fecha)}</h2><p class="missing-info">No hay información guardada para este día.</p>`;
+  renderCalendario();
+}
+
+/* RELOJ DIGITAL Y ANALOGICO */
+(function prepararReloj() {
+  const cara = document.getElementById('clockFace');
+
+  for (let i = 0; i < 12; i++) {
+    const marca = document.createElement('span');
+
+    marca.className = 'tick' + (i % 3 === 0 ? ' major' : '');
+    marca.style.transform = `rotate(${i * 30}deg)`;
+
+    cara.insertBefore(marca,cara.firstChild);
+  }
+
+  const formatoHora = new Intl.DateTimeFormat('es-CL', {
+    timeZone:'America/Santiago',
+    hour:'2-digit',
+    minute:'2-digit',
+    second:'2-digit',
+    hourCycle:'h23'
+  });
+
+  const formatoFecha = new Intl.DateTimeFormat('es-CL', {
+    timeZone:'America/Santiago',
+    weekday:'long',
+    day:'numeric',
+    month:'long',
+    year:'numeric'
+  });
+
+  function actualizarReloj() {
+    const ahora = new Date();
+
+    const partes = Object.fromEntries(
+      new Intl.DateTimeFormat('en-GB', {
+        timeZone:'America/Santiago',
+        hour:'2-digit',
+        minute:'2-digit',
+        second:'2-digit',
+        hourCycle:'h23'
+      }).formatToParts(ahora)
+       .filter(p => p.type !== 'literal')
+       .map(p => [p.type,Number(p.value)])
+    );
+
+    const h = partes.hour % 12;
+    const m = partes.minute;
+    const s = partes.second;
+
+    document.getElementById('clockTime').textContent =
+      formatoHora.format(ahora);
+
+    document.getElementById('clockDate').textContent =
+      formatoFecha.format(ahora).replace(/^./,c => c.toLocaleUpperCase('es-CL'));
+
+    document.getElementById('clockHour').style.transform =
+      `translateX(-50%) rotate(${h * 30 + m * .5}deg)`;
+
+    document.getElementById('clockMinute').style.transform =
+      `translateX(-50%) rotate(${m * 6 + s * .1}deg)`;
+
+    document.getElementById('clockSecond').style.transform =
+      `translateX(-50%) rotate(${s * 6}deg)`;
+  }
+
+  actualizarReloj();
+  setInterval(actualizarReloj,1000);
+})();
+
+/* ACTUALIZACION DEL PROGRAMA */
+renderPrograma();
+setInterval(renderPrograma,30000);
+
+/* ESTADO DE CONEXION A INTERNET */
+function actualizarEstadoRed() {
+  const indicador = document.getElementById('networkStatus');
+  const texto = document.getElementById('networkStatusText');
+
+  if (!indicador || !texto) return;
+
+  const conectado = navigator.onLine;
+
+  indicador.classList.toggle('online',conectado);
+  indicador.classList.toggle('offline',!conectado);
+  indicador.classList.remove('checking');
+
+  texto.textContent = conectado ? 'Con internet' : 'Sin internet';
+}
+
+window.addEventListener('online',actualizarEstadoRed);
+window.addEventListener('offline',actualizarEstadoRed);
+actualizarEstadoRed();
+
+/* PERSONALIZACION DE TARJETAS Y ACCESIBILIDAD */
+const preferenciasVisuales = [
+  ['showClockSetting','mostrarReloj',checked =>
+    document.body.classList.toggle('hide-clock',!checked)],
+
+  ['showTodaySetting','mostrarProgramaDia',checked =>
+    document.body.classList.toggle('hide-today',!checked)],
+
+  ['showWeekSetting','mostrarSemana',checked =>
+    document.body.classList.toggle('hide-week',!checked)],
+
+  ['shadowSetting','mostrarSombras',checked =>
+    document.body.classList.toggle('no-card-shadows',!checked)],
+
+  ['highContrastSetting','altoContraste',checked =>
+    document.body.classList.toggle('high-contrast',checked)],
+
+  ['reduceMotionSetting','reducirAnimaciones',checked =>
+    document.body.classList.toggle('reduce-motion',checked)]
+];
+
+preferenciasVisuales.forEach(([id,clave,aplicar]) => {
+  const control = document.getElementById(id);
+
+  if (!control) return;
+
+  const guardado = localStorage.getItem('predicacion_' + clave);
+
+  if (guardado !== null) {
+    control.checked = guardado === 'true';
+  }
+
+  aplicar(control.checked);
+
+  control.addEventListener('change',() => {
+    localStorage.setItem(
+      'predicacion_' + clave,
+      String(control.checked)
+    );
+
+    aplicar(control.checked);
+  });
+});
+
+/* SELECTORES DE PERSONALIZACION */
+function aplicarSelectPreferencia(id,clave,clases,prefijo) {
+  const control = document.getElementById(id);
+
+  if (!control) return;
+
+  const guardado = localStorage.getItem('predicacion_' + clave);
+
+  if (guardado && [...control.options].some(o => o.value === guardado)) {
+    control.value = guardado;
+  }
+
+  const aplicar = () => {
+    clases.forEach(c =>
+      document.body.classList.remove(prefijo + c)
+    );
+
+    document.body.classList.add(prefijo + control.value);
+
+    localStorage.setItem(
+      'predicacion_' + clave,
+      control.value
+    );
+  };
+
+  aplicar();
+  control.addEventListener('change',aplicar);
+}
+
+aplicarSelectPreferencia(
+  'spacingSetting',
+  'separacionTarjetas',
+  ['compact','normal','relaxed'],
+  'card-spacing-'
+);
+
+aplicarSelectPreferencia(
+  'borderSetting',
+  'grosorBordes',
+  ['1','2','3','4'],
+  'card-border-'
+);
+
+aplicarSelectPreferencia(
+  'cardColorSetting',
+  'colorTarjetas',
+  ['blue','green','violet','rose'],
+  'card-color-'
+);
+
+/* LECTOR DE VOZ */
+const selectorVoz = document.getElementById('voiceSelect');
+let vocesEspanol = [];
+
+function actualizarSelectorVoces() {
+  if (!('speechSynthesis' in window)) return;
+
+  const voces = speechSynthesis.getVoices();
+
+  vocesEspanol = voces.filter(voz =>
+    voz.lang && voz.lang.toLowerCase().startsWith('es')
+  );
+
+  const seleccionAnterior = selectorVoz.value || 'auto';
+
+  selectorVoz.innerHTML =
+    '<option value="auto">Automática</option>' +
+    vocesEspanol.map((voz,indice) =>
+      `<option value="${indice}">${escaparHTML(voz.name)} · ${escaparHTML(voz.lang)}</option>`
+    ).join('');
+
+  const guardada =
+    localStorage.getItem('vozPredicacion') || seleccionAnterior;
+
+  if (
+    guardada === 'auto' ||
+    (
+      Number.isInteger(Number(guardada)) &&
+      Number(guardada) >= 0 &&
+      Number(guardada) < vocesEspanol.length
+    )
+  ) {
+    selectorVoz.value = guardada;
+  } else {
+    selectorVoz.value = 'auto';
+  }
+}
+
+if ('speechSynthesis' in window) {
+  actualizarSelectorVoces();
+
+  speechSynthesis.addEventListener(
+    'voiceschanged',
+    actualizarSelectorVoces
+  );
+}
+
+selectorVoz.addEventListener('change',() => {
+  localStorage.setItem('vozPredicacion',selectorVoz.value);
+});
+
+/* FUNCION PARA HABLAR */
+function hablar(texto) {
+  if (
+    !('speechSynthesis' in window) ||
+    !('SpeechSynthesisUtterance' in window)
+  ) {
+    alert('Tu navegador no admite la lectura por voz. Prueba con Microsoft Edge o Google Chrome.');
+    return;
+  }
+
+  const mensaje = new SpeechSynthesisUtterance(texto);
+  const voces = speechSynthesis.getVoices();
+
+  vocesEspanol = voces.filter(voz =>
+    voz.lang && voz.lang.toLowerCase().startsWith('es')
+  );
+
+  let voz = null;
+
+  if (selectorVoz.value === 'auto') {
+    voz =
+      vocesEspanol.find(v => v.lang.toLowerCase() === 'es-cl') ||
+      vocesEspanol.find(v => v.lang.toLowerCase() === 'es-es') ||
+      vocesEspanol[0] ||
+      null;
+  } else {
+    voz = vocesEspanol[Number(selectorVoz.value)] || null;
+  }
+
+  mensaje.lang = voz ? voz.lang : 'es-CL';
+  mensaje.rate = 0.9;
+  mensaje.pitch = 1;
+  mensaje.volume = 1;
+
+  if (voz) mensaje.voice = voz;
+
+  speechSynthesis.cancel();
+  speechSynthesis.speak(mensaje);
+}
+
+/* LEER PROGRAMA DEL DIA */
+function leerProgramaDeHoy() {
+  const esManana = esProgramaDeManana();
+  const fecha = fechaProgramaIso();
+  const dia = programa.find(x => x.date === fecha);
+
+  if (!dia || !dia.items.length) {
+    hablar(
+      `Atención. No hay información guardada para el programa de ${esManana ? 'mañana' : 'hoy'}.`
+    );
+    return;
+  }
+
+  const detalle = dia.items.map(([hora,lugar,hermanoA,hermanoB]) => {
+    const horario = hora ? `${hora}. ` : '';
+
+    if (hermanoA === 'Sin PP' && hermanoB === 'Sin PP') {
+      return `${horario}${lugar}. No hay predicación programada en este lugar.`;
+    }
+
+    return `${horario}${lugar}. Participan ${hermanoA} y ${hermanoB}.`;
+  }).join(' ');
+
+  hablar(
+    `Programa de predicación pública de ${esManana ? 'mañana' : 'hoy'}, ${dia.day}, ${fmtDate(dia.date)}. ${detalle}`
+  );
+}
+
+document.getElementById('listenButton').addEventListener(
+  'click',
+  leerProgramaDeHoy
+);
+
+/* PANEL DE CONFIGURACION */
+const settingsToggle = document.getElementById('settingsToggle');
+const settingsPanel = document.getElementById('settingsPanel');
+
+function cerrarConfiguracion() {
+  settingsPanel.hidden = true;
+
+  settingsToggle.setAttribute('aria-expanded','false');
+  settingsToggle.setAttribute('aria-label','Abrir configuración');
+}
+
+settingsToggle.addEventListener('click',() => {
+  const abrir = settingsPanel.hidden;
+
+  settingsPanel.hidden = !abrir;
+
+  settingsToggle.setAttribute('aria-expanded',String(abrir));
+
+  settingsToggle.setAttribute(
+    'aria-label',
+    abrir ? 'Cerrar configuración' : 'Abrir configuración'
+  );
+});
+
+document.addEventListener('click',event => {
+  if (!event.target.closest('.toolbar')) {
+    cerrarConfiguracion();
+  }
+});
+
+document.addEventListener('keydown',event => {
+  if (event.key === 'Escape') {
+    cerrarConfiguracion();
+  }
+});
+
+/* MODO OSCURO */
+document.getElementById('themeButton').addEventListener('click',e => {
+  document.body.classList.toggle('dark');
+
+  const oscuro = document.body.classList.contains('dark');
+
+  localStorage.setItem(
+    'temaPredicacion',
+    oscuro ? 'oscuro' : 'claro'
+  );
+
+  e.currentTarget.textContent =
+    oscuro ? 'Modo claro' : 'Modo oscuro';
+});
+
+/* RESTAURAR TEMA GUARDADO */
+if (localStorage.getItem('temaPredicacion') === 'oscuro') {
+  document.body.classList.add('dark');
+
+  document.getElementById('themeButton').textContent =
+    'Modo claro';
+}
+
+/* TAMAÑO DE LETRA */
+const fontSlider = document.getElementById('fontSlider');
+const fontValue = document.getElementById('fontValue');
+
+function aplicarTamanoLetra() {
+  const n = Number(fontSlider.value);
+
+  document.documentElement.style.fontSize = n + 'px';
+
+  fontValue.textContent =
+    Math.round(n / 16 * 100) + '%';
+
+  localStorage.setItem(
+    'tamanoLetraPredicacion',
+    fontSlider.value
+  );
+}
+
+fontSlider.value = Math.min(
+  96,
+  Math.max(
+    8,
+    Number(localStorage.getItem('tamanoLetraPredicacion')) || 16
+  )
+);
+
+aplicarTamanoLetra();
+
+fontSlider.addEventListener('input',aplicarTamanoLetra);
+
+</script>
+</body>
+</html>
